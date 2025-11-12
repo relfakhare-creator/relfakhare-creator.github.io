@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر رشيد ابن ابراهيم - منتجات رقمية وتطبيقات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #48bb78;
+            --text: #2d3748;
+            --light: #f7fafc;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #718096;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 0.9em;
+        }
+        
+        .products-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2em;
+            color: var(--text);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .product-icon {
+            font-size: 3em;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--primary);
+        }
+        
+        .product-title {
+            font-size: 1.4em;
+            color: var(--text);
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .product-description {
+            color: #718096;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            text-align: center;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .product-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .product-features li i {
+            color: var(--accent);
+            margin-left: 10px;
+        }
+        
+        .product-price {
+            font-size: 2em;
+            color: var(--primary);
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .buy-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        footer {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info {
+            margin: 20px 0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: var(--primary);
+            font-size: 1.5em;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الهيدر -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-store"></i> 
+                متجر رشيد ابن ابراهيم
+            </div>
+            <div class="tagline">
+                رحلتك نحو العالم الرقمي تبدأ من هنا! منتجات وتطبيقات متميزة بتسليم فوري وجودة عالية
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">منتج رقمي</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1,000+</div>
+                    <div class="stat-label">عميل راضي</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">دعم فني</div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- قسم الكتب الرقمية -->
+        <section class="products-section">
+            <h2 class="section-title">
+                <i class="fas fa-book"></i> الكتب الرقمية
+            </h2>
+            <div class="products-grid">
+                <!-- المنتج 1 -->
+                <div class="product-card">
+                    <div class="product-badge">الأكثر مبيعاً</div>
+                    <div class="product-icon">📚</div>
+                    <h3 class="product-title">
+                        دليل البرمجة الشامل
+                    </h3>
+                    <p class="product-description">
+                        رحلة شاملة في عالم البرمجة تبدأ من الصفر حتى الاحتراف. تعلم بأسلوب مبسط مع مشاريع عملية.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> 400 صفحة شاملة</li>
+                        <li><i class="fas fa-check"></i> أمثلة عملية حقيقية</li>
+                        <li><i class="fas fa-check"></i> دعم مباشر من المؤلف</li>
+                        <li><i class="fas fa-check"></i> تحديثات مجانية دائمة</li>
+                    </ul>
+                    <div class="product-price">
+                        $19.99
+                    </div>
+                    <button class="buy-btn" onclick="buyProduct('دليل البرمجة الشامل', 19.99, 'book')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+                
+                <!-- المنتج 2 -->
+                <div class="product-card">
+                    <div class="product-badge">جديد</div>
+                    <div class="product-icon">🎨</div>
+                    <h3 class="product-title">
+                        أسرار التصميم الإحترافي
+                    </h3>
+                    <p class="product-description">
+                        إتقن فن التصميم الجرافيكي باستخدام أحدث الأدوات والتقنيات. مشاريع عملية تناسب السوق.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> 280 صفحة متخصصة</li>
+                        <li><i class="fas fa-check"></i> ملفات التمرين مرفقة</li>
+                        <li><i class="fas fa-check"></i> شهادة إتمام معتمدة</li>
+                        <li><i class="fas fa-check"></i> مجتمع داعم للمصممين</li>
+                    </ul>
+                    <div class="product-price">
+                        $24.99
+                    </div>
+                    <button class="buy-btn" onclick="buyProduct('أسرار التصميم الإحترافي', 24.99, 'book')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم التطبيقات -->
+        <section class="products-section">
+            <h2 class="section-title">
+                <i class="fas fa-mobile-alt"></i> التطبيقات
+            </h2>
+            <div class="products-grid">
+                <!-- التطبيق 1 -->
+                <div class="product-card">
+                    <div class="product-badge">شائع</div>
+                    <div class="product-icon">📱</div>
+                    <h3 class="product-title">
+                        منظّم المهام الذكي
+                    </h3>
+                    <p class="product-description">
+                        تطبيق متكامل لإدارة المهام اليومية بميزات ذكية ومزامنة سحابية. نظم حياتك بكل سهولة.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> مزامنة سحابية فورية</li>
+                        <li><i class="fas fa-check"></i> إشعارات ذكية مخصصة</li>
+                        <li><i class="fas fa-check"></i> نسخ احتياطي تلقائي</li>
+                        <li><i class="fas fa-check"></i> تحديثات مجانية دائمة</li>
+                    </ul>
+                    <div class="product-price">
+                        $9.99
+                    </div>
+                    <button class="buy-btn" onclick="buyProduct('منظّم المهام الذكي', 9.99, 'app')">
+                        <i class="fas fa-download"></i> شراء وتحميل
+                    </button>
+                </div>
+                
+                <!-- التطبيق 2 -->
+                <div class="product-card">
+                    <div class="product-badge">مميز</div>
+                    <div class="product-icon">💼</div>
+                    <h3 class="product-title">
+                        مدير المالية الشخصية
+                    </h3>
+                    <p class="product-description">
+                        تطبيق محاسبة متقدم لتتبع المصروفات والإيرادات مع تحليلات مفصلة وتقارير شهرية.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> تقارير بيانية مفصلة</li>
+                        <li><i class="fas fa-check"></i> ميزانية شهرية ذكية</li>
+                        <li><i class="fas fa-check"></i> تصدير بيانات متعدد</li>
+                        <li><i class="fas fa-check"></i> خالي تماماً من الإعلانات</li>
+                    </ul>
+                    <div class="product-price">
+                        $14.99
+                    </div>
+                    <button class="buy-btn" onclick="buyProduct('مدير المالية الشخصية', 14.99, 'app')">
+                        <i class="fas fa-download"></i> شراء وتحميل
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم القوالب -->
+        <section class="products-section">
+            <h2 class="section-title">
+                <i class="fas fa-palette"></i> قوالب جاهزة
+            </h2>
+            <div class="products-grid">
+                <!-- القالب 1 -->
+                <div class="product-card">
+                    <div class="product-badge">الأفضل</div>
+                    <div class="product-icon">🌐</div>
+                    <h3 class="product-title">
+                        قالب متجر إلكتروني متكامل
+                    </h3>
+                    <p class="product-description">
+                        قالب متجر إلكتروني احترافي متكامل مع جميع وسائل الدفع والتوصيل. جاهز للاستخدام الفوري.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> متجاوب مع جميع الأجهزة</li>
+                        <li><i class="fas fa-check"></i> دعم وسائل دفع متعددة</li>
+                        <li><i class="fas fa-check"></i> لوحة تحكم سهلة</li>
+                        <li><i class="fas fa-check"></i> دعم فني مجاني</li>
+                    </ul>
+                    <div class="product-price">
+                        $29.99
+                    </div>
+                    <button class="buy-btn" onclick="buyProduct('قالب متجر إلكتروني متكامل', 29.99, 'template')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+                
+                <!-- القالب 2 -->
+                <div class="product-card">
+                    <div class="product-icon">📊</div>
+                    <h3 class="product-title">
+                        قالب موقع أعمال احترافي
+                    </h3>
+                    <p class="product-description">
+                        قالب موقع أعمال عصري ومتجاوب، مثالي للشركات والمؤسسات والمهنيين المستقلين.
+                    </p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> تصميم عصري وجذاب</li>
+                        <li><i class="fas fa-check"></i> سرعة تحميل عالية</li>
+                        <li><i class="fas fa-check"></i> SEO مُحسّن</li>
+                        <li><i class="fas fa-check"></i> سهولة التعديل الكاملة</li>
+                    </ul>
+                    <div class="product-price">
+                        $19.99
+                    </div>
+                    <button class="buy-btn" onclick="buyProduct('قالب موقع أعمال احترافي', 19.99, 'template')">
+                        <i class="fas fa-shopping-cart"></i> شراء الآن
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- الفوتر -->
+        <footer>
+            <h3>
+                متجر رشيد ابن ابراهيم
+            </h3>
+            <p>نقدم لكم أفضل المنتجات الرقمية بتقنية عالية وتسليم فوري وضمان استرداد 100%</p>
+            
+            <div class="contact-info">
+                <p>
+                    <i class="fas fa-envelope"></i> 
+                    البريد: rachidelfakhare12@gmail.com
+                </p>
+                <p>
+                    <i class="fas fa-phone"></i> 
+                    الدعم: +212625218735
+                </p>
+                <p>
+                    <i class="fas fa-clock"></i>
+                    أوقات العمل: 24/7
+                </p>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=100065007100619" target="_blank">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <div style="margin-top: 20px; color: #718096;">
+                © 2024 متجر رشيد ابن ابراهيم. جميع الحقوق محفوظة.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // دالة الشراء مع PayPal - تم إضافة بريدك
+        function buyProduct(productName, price, type) {
+            const paypalEmail = 'rachidelfakhare@gmail.com';
+            
+            // إنشاء رابط PayPal
+            const paypalLink = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(paypalEmail)}&item_name=${encodeURIComponent(productName)}&amount=${price}&currency_code=USD&return=https://yourusername.github.io/success.html&cancel_return=https://yourusername.github.io/`;
+            
+            // فتح صفحة الدفع
+            window.open(paypalLink, '_blank');
+            
+            // رسالة تأكيد
+            alert(`شكراً لاختيارك متجر رشيد ابن ابراهيم!\n\nسيتم توجيهك لصفحة الدفع لشراء:\n${productName}\nالسعر: $${price}\n\nبعد تأكيد الدفع، سيصلك المنتج على بريدك خلال 24 ساعة.\nللاستفسارات: rachidelfakhare12@gmail.com`);
+        }
+        
+        // إضافة تأثيرات عند التمرير
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if (cardTop < window.innerHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                card.style.transitionDelay = (index * 0.2) + 's';
+            });
+            
+            setTimeout(() => {
+                window.dispatchEvent(new Event('scroll'));
+            }, 100);
+        });
+    </script>
+</body>
+</html>
